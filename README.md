@@ -1,6 +1,14 @@
 # VIONA — Fine Bangles & Modern Heirlooms
 
-A premium luxury jewellery storefront & admin panel built in **React (JavaScript / JSX)**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Supabase** (Auth + Postgres with Row Level Security).
+A high-jewellery luxury landing experience, storefront & admin panel built in **React (JavaScript / JSX)**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Supabase** (Auth + Postgres with Row Level Security).
+
+## Live Production
+
+- **Primary URL:** https://vionajewels.vercel.app/
+- **Shop:** https://vionajewels.vercel.app/shop
+- **Admin Panel:** https://vionajewels.vercel.app/admin
+
+Hosted on **Vercel** (`vercel.json` handles Vite build + SPA rewrites + immutable `/assets` caching). Every merge to `main` auto-deploys to production with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` configured across Production, Preview, and Development.
 
 ## Quick Start
 
@@ -21,8 +29,9 @@ Every login screen also has a **1-Click Login** button for instant access.
 
 ## Storefront Features
 
-- **Editorial luxury UI** — warm ivory / travertine / champagne palette, Cormorant Garamond + Jost typography, custom-generated studio photography.
-- **Home (`/`)** — split hero with subtle scroll parallax, curated edit tabs, trust strip, atelier story, bridal spotlight, patron notes.
+- **Noir & Champagne Maison Theme** — obsidian noir (`#0B0908`), warm porcelain ivory (`#F8F5EF`), brushed champagne gold gradients, Cormorant Garamond (light 300–600 + italics) & Jost typography, bespoke dark-editorial campaign photography, and reduced-motion support.
+- **Luxury Landing Page (`/`)** — full-viewport cinematic parallax hero under a transparent-to-smoked-glass navbar, maison manifesto, three staggered collection universes, animated-underline High-Jewellery Edit tabs, interactive 4-step atelier savoir-faire ritual, full-bleed bridal couture spotlight, auto-rotating patron letters (pauses on hover/focus), and a private-salon finale.
+- **Private Concierge (`ConciergeModal`)** — book a Mumbai salon visit, video styling, or WhatsApp consultation with account pre-fill, Indian mobile validation, local request archive, reference code, and prefilled WhatsApp confirmation handoff.
 - **Shop (`/shop`)** — URL-synced category filters, price slider, sorting, live search overlay.
 - **Product detail (`/product/:id`)** — hover cursor-zoom, authentic Indian bangle sizing (`2.2`–`2.10`) + interactive size guide, pincode delivery estimator, accordions, related stack suggestions.
 - **Shopping bag drawer** — spring slide-over, free insured shipping progress bar, keepsake gift-box toggle (+₹500), quantity controls, persistent `localStorage` cart & wishlist.

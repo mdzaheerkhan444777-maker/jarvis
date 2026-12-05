@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  ArrowUpRight,
   Heart,
   LayoutDashboard,
   LogOut,
@@ -42,10 +43,13 @@ export default function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
 
+  const isHome = location.pathname === '/'
+  const solid = scrolled || searchOpen || !isHome
+
   useBodyLock(mobileOpen)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 32)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -71,7 +75,7 @@ export default function Navbar() {
       const id = to.slice(2)
       if (location.pathname !== '/') {
         navigate('/')
-        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 120)
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 150)
       } else {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
       }
@@ -87,12 +91,27 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50">
-        <div className="bg-espresso text-ivory/85">
+      <header
+        className={cn(
+          'top-0 z-50 w-full',
+          isHome ? 'fixed inset-x-0' : 'sticky'
+        )}
+      >
+        <div
+          className={cn(
+            'overflow-hidden border-b transition-all duration-500 ease-luxe',
+            isHome
+              ? cn(
+                  'border-white/[0.06] bg-noir/80 backdrop-blur-md',
+                  scrolled ? 'h-0 border-transparent opacity-0' : 'h-8 opacity-100'
+                )
+              : 'h-8 border-white/[0.04] bg-noir text-ivory/85'
+          )}
+        >
           <div className="container-luxe flex h-8 items-center justify-center text-center">
-            <p className="flex items-center gap-2 text-[10px] font-light uppercase tracking-[0.18em] sm:text-[10.5px]">
+            <p className="flex items-center gap-2.5 text-[9.5px] font-light uppercase tracking-[0.22em] text-ivory/80 sm:text-[10px]">
               <Sparkles className="h-3 w-3 text-champagne" />
-              <span>Complimentary insured shipping across India · BIS Hallmarked Gold</span>
+              <span>Complimentary insured delivery across India · BIS Hallmarked Gold</span>
             </p>
           </div>
         </div>
@@ -100,19 +119,33 @@ export default function Navbar() {
         <div
           className={cn(
             'border-b transition-all duration-500 ease-luxe',
-            scrolled
+            isHome
+              ? solid
+                ? 'glass-noir border-champagne/15 shadow-noir'
+                : 'border-transparent bg-gradient-to-b from-noir/70 via-noir/25 to-transparent'
+              : scrolled
               ? 'glass border-espresso/8 shadow-soft'
-              : 'border-transparent bg-ivory'
+              : 'border-espresso/5 bg-ivory'
           )}
         >
-          <div className="container-luxe relative flex h-[72px] items-center justify-between gap-4">
+          <div
+            className={cn(
+              'container-luxe relative flex items-center justify-between gap-4 transition-all duration-500 ease-luxe',
+              scrolled ? 'h-[68px]' : 'h-[76px]'
+            )}
+          >
             <nav className="hidden flex-1 items-center gap-7 lg:flex">
               {NAV_LINKS.slice(0, 3).map((link) => (
                 <Link
                   key={link.label}
                   to={link.to}
                   onClick={(e) => handleNav(e, link.to)}
-                  className="link-underline text-[11.5px] font-medium uppercase tracking-wide2 text-cocoa transition-colors hover:text-espresso"
+                  className={cn(
+                    'link-underline text-[11px] font-medium uppercase tracking-wide2 transition-colors',
+                    isHome
+                      ? 'text-ivory/80 hover:text-champagne'
+                      : 'text-cocoa hover:text-espresso'
+                  )}
                 >
                   {link.label}
                 </Link>
@@ -121,24 +154,32 @@ export default function Navbar() {
 
             <button
               onClick={() => setMobileOpen(true)}
-              className="-ml-1 flex h-10 w-10 items-center justify-center text-espresso lg:hidden"
+              className={cn(
+                '-ml-1 flex h-10 w-10 items-center justify-center transition lg:hidden',
+                isHome ? 'text-ivory hover:text-champagne' : 'text-espresso'
+              )}
               aria-label="Open menu"
             >
-              <Menu className="h-5 w-5" strokeWidth={1.5} />
+              <Menu className="h-5 w-5" strokeWidth={1.4} />
             </button>
 
             <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-              <Logo compact={scrolled} />
+              <Logo dark={isHome} compact={scrolled} />
             </div>
 
-            <div className="flex flex-1 items-center justify-end gap-1 sm:gap-2">
+            <div className="flex flex-1 items-center justify-end gap-0.5 sm:gap-1.5">
               <div className="mr-3 hidden items-center gap-7 xl:flex">
                 {NAV_LINKS.slice(3).map((link) => (
                   <Link
                     key={link.label}
                     to={link.to}
                     onClick={(e) => handleNav(e, link.to)}
-                    className="link-underline text-[11.5px] font-medium uppercase tracking-wide2 text-cocoa transition-colors hover:text-espresso"
+                    className={cn(
+                      'link-underline text-[11px] font-medium uppercase tracking-wide2 transition-colors',
+                      isHome
+                        ? 'text-ivory/80 hover:text-champagne'
+                        : 'text-cocoa hover:text-espresso'
+                    )}
                   >
                     {link.label}
                   </Link>
@@ -147,34 +188,47 @@ export default function Navbar() {
 
               <button
                 onClick={() => setSearchOpen((s) => !s)}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-espresso transition hover:bg-cream"
+                className={cn(
+                  'flex h-10 w-10 items-center justify-center rounded-full transition',
+                  isHome
+                    ? 'text-ivory hover:bg-white/10 hover:text-champagne'
+                    : 'text-espresso hover:bg-cream'
+                )}
                 aria-label="Search bangles"
               >
-                <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                <Search className="h-[18px] w-[18px]" strokeWidth={1.4} />
               </button>
 
               <Link
                 to="/account?tab=wishlist"
-                className="relative hidden h-10 w-10 items-center justify-center rounded-full text-espresso transition hover:bg-cream sm:flex"
+                className={cn(
+                  'relative hidden h-10 w-10 items-center justify-center rounded-full transition sm:flex',
+                  isHome
+                    ? 'text-ivory hover:bg-white/10 hover:text-champagne'
+                    : 'text-espresso hover:bg-cream'
+                )}
                 aria-label="Wishlist"
               >
-                <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                <Heart className="h-[18px] w-[18px]" strokeWidth={1.4} />
                 {wishlist.length > 0 && (
-                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-gold" />
+                  <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-champagne" />
                 )}
               </Link>
 
               <div className="relative hidden sm:block" ref={accountRef}>
                 <button
-                  onClick={() =>
-                    user ? setAccountOpen((o) => !o) : navigate('/login')
-                  }
-                  className="flex h-10 items-center gap-2 rounded-full px-2.5 text-espresso transition hover:bg-cream"
+                  onClick={() => (user ? setAccountOpen((o) => !o) : navigate('/login'))}
+                  className={cn(
+                    'flex h-10 items-center gap-2 rounded-full px-2.5 transition',
+                    isHome
+                      ? 'text-ivory hover:bg-white/10 hover:text-champagne'
+                      : 'text-espresso hover:bg-cream'
+                  )}
                   aria-label="Account"
                 >
-                  <User className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                  <User className="h-[18px] w-[18px]" strokeWidth={1.4} />
                   {user && (
-                    <span className="hidden max-w-[90px] truncate text-xs font-medium md:inline">
+                    <span className="hidden max-w-[90px] truncate text-xs font-normal md:inline">
                       {displayName.split(' ')[0]}
                     </span>
                   )}
@@ -187,7 +241,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute right-0 top-full mt-2 w-60 border border-espresso/10 bg-ivory p-2 shadow-luxe"
+                      className="absolute right-0 top-full mt-3 w-60 border border-espresso/10 bg-ivory p-2 text-espresso shadow-luxe"
                     >
                       <div className="border-b border-espresso/8 px-3 py-2.5">
                         <p className="truncate text-sm font-medium">{displayName}</p>
@@ -228,10 +282,15 @@ export default function Navbar() {
 
               <button
                 onClick={() => setCartOpen(true)}
-                className="relative flex h-10 items-center gap-2 rounded-full px-2.5 text-espresso transition hover:bg-cream"
+                className={cn(
+                  'relative flex h-10 items-center gap-2 rounded-full px-2.5 transition',
+                  isHome
+                    ? 'text-ivory hover:bg-white/10 hover:text-champagne'
+                    : 'text-espresso hover:bg-cream'
+                )}
                 aria-label={`Shopping bag with ${count} items`}
               >
-                <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.4} />
                 <AnimatePresence mode="popLayout">
                   {count > 0 && (
                     <motion.span
@@ -239,7 +298,10 @@ export default function Navbar() {
                       initial={{ scale: 0.5, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 0.5, opacity: 0 }}
-                      className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-espresso px-1 text-[10px] font-medium text-ivory"
+                      className={cn(
+                        'flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-medium',
+                        isHome ? 'bg-champagne text-noir' : 'bg-espresso text-ivory'
+                      )}
                     >
                       {count}
                     </motion.span>
@@ -262,7 +324,7 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
           >
             <div
-              className="absolute inset-0 bg-espresso/40 backdrop-blur-sm"
+              className="absolute inset-0 bg-noir/60 backdrop-blur-sm"
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
@@ -270,70 +332,72 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="relative flex h-full w-[86%] max-w-sm flex-col bg-ivory p-6 shadow-luxe"
+              className="relative flex h-full w-[88%] max-w-sm flex-col overflow-y-auto bg-noir p-6 text-ivory shadow-noir"
             >
-              <div className="flex items-center justify-between">
-                <Logo />
+              <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/10 blur-[80px]" />
+              <div className="relative flex items-center justify-between">
+                <Logo dark />
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-cream"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-champagne/20 text-champagne"
                   aria-label="Close menu"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <nav className="mt-10 flex flex-col">
+              <nav className="relative mt-10 flex flex-col">
                 {NAV_LINKS.map((link, i) => (
                   <motion.div
                     key={link.label}
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.06 * i }}
+                    transition={{ delay: 0.05 * i }}
                   >
                     <Link
                       to={link.to}
                       onClick={(e) => handleNav(e, link.to)}
-                      className="border-b border-espresso/8 py-4 font-display text-2xl font-medium text-espresso"
+                      className="group flex items-center justify-between border-b border-champagne/10 py-4 font-display text-[28px] font-light text-ivory transition hover:text-champagne"
                     >
                       {link.label}
+                      <ArrowUpRight className="h-4 w-4 text-champagne/50 transition group-hover:text-champagne" />
                     </Link>
                   </motion.div>
                 ))}
               </nav>
 
-              <div className="mt-auto space-y-2 border-t border-espresso/10 pt-6">
+              <div className="relative mt-auto space-y-2 border-t border-champagne/15 pt-6">
                 {user ? (
                   <>
-                    <p className="text-xs uppercase tracking-wide2 text-taupe">
+                    <p className="text-[10px] uppercase tracking-wide2 text-champagne/70">
                       Signed in as {displayName}
                     </p>
-                    <Link to="/account" className="flex items-center gap-3 py-2 text-sm">
-                      <User className="h-4 w-4 text-gold" /> My Account & Orders
+                    <Link to="/account" className="flex items-center gap-3 py-2 text-sm text-ivory/85">
+                      <User className="h-4 w-4 text-champagne" /> My Account & Orders
                     </Link>
                     <Link
                       to="/account?tab=wishlist"
-                      className="flex items-center gap-3 py-2 text-sm"
+                      className="flex items-center gap-3 py-2 text-sm text-ivory/85"
                     >
-                      <Heart className="h-4 w-4 text-gold" /> Wishlist ({wishlist.length})
+                      <Heart className="h-4 w-4 text-champagne" /> Wishlist ({wishlist.length})
                     </Link>
                     {isAdmin && (
                       <Link
                         to="/admin"
-                        className="flex items-center gap-3 py-2 text-sm font-medium text-gold-dark"
+                        className="flex items-center gap-3 py-2 text-sm font-medium text-champagne"
                       >
                         <LayoutDashboard className="h-4 w-4" /> Admin Panel
                       </Link>
                     )}
                     <button
                       onClick={handleSignOut}
-                      className="flex items-center gap-3 py-2 text-sm text-taupe"
+                      className="flex items-center gap-3 py-2 text-sm text-ivory/55"
                     >
                       <LogOut className="h-4 w-4" /> Sign Out
                     </button>
                   </>
                 ) : (
-                  <Link to="/login" className="btn-primary w-full">
+                  <Link to="/login" className="btn-gold w-full">
                     Sign In / Create Account
                   </Link>
                 )}
