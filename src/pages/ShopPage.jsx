@@ -79,14 +79,21 @@ export default function ShopPage() {
 
   return (
     <div className="bg-ivory">
-      <section className="border-b border-espresso/8 bg-cream/50 py-14 lg:py-16">
-        <div className="container-luxe text-center">
+      <section className="relative overflow-hidden border-b border-espresso/8 bg-cream/50 py-16 lg:py-20">
+        <div className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[140px] leading-none text-espresso/[0.025] lg:text-[200px]">
+          VIONA
+        </div>
+        <div className="container-luxe relative text-center">
           <Reveal>
-            <p className="eyebrow">The Maison</p>
-            <h1 className="mt-3 font-display text-5xl font-medium sm:text-6xl">
-              {activeCategory === 'All' ? 'All Bangles & Kadas' : activeCategory}
+            <p className="eyebrow">The Maison Collection</p>
+            <h1 className="mt-3 font-display text-5xl font-light tracking-[-0.01em] sm:text-6xl">
+              {activeCategory === 'All' ? (
+                <>All Bangles <em className="font-normal italic text-gold-dark">& Kadas</em></>
+              ) : (
+                activeCategory
+              )}
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm font-light leading-relaxed text-cocoa">
+            <p className="mx-auto mt-4 max-w-xl text-sm font-light leading-relaxed text-taupe">
               Sculptural gold kadas, articulated diamond lines and hand-engraved heirlooms — made to
               be worn alone or layered into your own signature stack.
             </p>
@@ -185,7 +192,7 @@ export default function ShopPage() {
           <div className="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
             {[...Array(8)].map((_, i) => (
               <div key={i}>
-                <div className="skeleton aspect-square" />
+                <div className="skeleton aspect-[4/5]" />
                 <div className="skeleton mt-4 h-4 w-2/3" />
                 <div className="skeleton mt-2 h-3 w-1/3" />
               </div>

@@ -22,21 +22,22 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-[calc(100dvh-104px)] lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-espresso lg:block">
+      <div className="relative hidden overflow-hidden bg-noir lg:block">
         <img
-          src={assetUrl('/images/hero.jpg')}
-          alt="VIONA gold bangles"
-          className="h-full w-full object-cover opacity-90"
+          src={assetUrl('/images/editorial/hero-noir.jpg')}
+          alt="VIONA 22K gold and diamond bangles on black silk"
+          className="h-full w-full object-cover object-[72%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-espresso/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-noir/20" />
         <div className="absolute inset-x-0 bottom-0 p-12 text-ivory">
-          <p className="font-display text-4xl font-medium italic leading-snug">
+          <p className="eyebrow-light mb-5">The Private Client Salon</p>
+          <p className="font-display text-[42px] font-light leading-[1.12]">
             “Some pieces you wear.
             <br />
-            The rare ones become part of you.”
+            <em className="text-gold-gradient">The rare ones become part of you.”</em>
           </p>
-          <p className="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-luxe text-champagne">
-            <ShieldCheck className="h-4 w-4" /> The VIONA Private Client Experience
+          <p className="mt-6 flex items-center gap-2 text-[10.5px] uppercase tracking-luxe text-champagne">
+            <ShieldCheck className="h-4 w-4" /> Saved sizes · Order tracking · Priority concierge
           </p>
         </div>
       </div>

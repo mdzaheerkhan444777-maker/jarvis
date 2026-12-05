@@ -49,7 +49,7 @@ export default function SearchOverlay({ open, onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-[104px] z-30 bg-espresso/25 backdrop-blur-[2px]"
+            className="absolute inset-x-0 top-full z-30 h-[100dvh] bg-noir/45 backdrop-blur-[3px]"
             onClick={onClose}
           />
           <motion.div
